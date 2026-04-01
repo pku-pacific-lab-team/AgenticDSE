@@ -1,0 +1,58 @@
+{
+    "gpt-3-175b": {
+        "model_name": "GPT-3 175B",
+        "model_type": "llm_forward",
+        "templates": "decoding",
+        "d_model": 12288,
+        "d_ff": 49152,
+        "num_heads": 96,
+        "num_experts": 1,
+        "vocab_size": 51200,
+        "num_layers": 128,
+        "seq_len": 2048,
+        "batch_size": 32,
+        "batch_accum": 1
+    },
+    "gpt-3-13b": {
+        "model_name": "GPT-3 13B",
+        "model_type": "llm_forward",
+        "templates": "decoding",
+        "d_model": 5120,
+        "d_ff": 20480,
+        "num_heads": 40,
+        "num_experts": 1,
+        "vocab_size": 51200,
+        "num_layers": 40,
+        "seq_len": 2048,
+        "batch_size": 32,
+        "batch_accum": 1
+    },
+    "gpt-3-7b": {
+        "model_name": "GPT-3 7B",
+        "model_type": "llm_forward",
+        "templates": "decoding",
+        "d_model": 4096,
+        "d_ff": 16384,
+        "num_heads": 32,
+        "num_experts": 1,
+        "vocab_size": 51200,
+        "num_layers": 32,
+        "seq_len": 2048,
+        "batch_size": 32,
+        "batch_accum": 1
+    },
+    "cerebras-gpt-13b": {
+        "model_name": "Cerebras-GPT 13B",
+        "model_type": "llm_forward",
+        "templates": "decoding",
+        "d_model": 5120,
+        "d_ff": 20480,
+        "num_heads": 128,
+        "num_experts": 1,
+        "vocab_size": 50257,
+        "num_layers": 40,
+        "seq_len": 2048,
+        "batch_size": 32,
+        "batch_accum": 1
+    }
+}

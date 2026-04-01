@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multi-agent-dse-framework"
+version = "0.1.0"
+description = "Multi-agent design space exploration workflow for AI hardware architecture optimization."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "autogen-agentchat>=0.7.4",
+    "autogen-core>=0.7.4",
+    "autogen-ext>=0.7.4",
+    "botorch>=0.16",
+    "catboost>=1.2",
+    "joblib>=1.4",
+    "lightgbm>=4.0",
+    "numpy>=2.0",
+    "ollama>=0.5",
+    "openai>=2.0",
+    "optuna>=4.0",
+    "pandas>=2.0",
+    "PyYAML>=6.0",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "tiktoken>=0.8",
+    "torch>=2.4",
+    "tqdm>=4.60",
+    "typing_extensions>=4.12",
+    "xgboost>=2.0",
+    "matplotlib>=3.8",
+    "plotly>=6.0",
+]
+
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "agent_tools",
+    "agents",
+    "arch_simulation",
+    "design_space_exploration",
+    "dse_analysis",
+    "prompts",
+]
+include = ["run_AgenticDSE.py"]
+
+[tool.black]
+line-length = 150
+skip-string-normalization = true

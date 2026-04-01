@@ -1,0 +1,3058 @@
+{
+    "dse_start_timestamp": "2026-03-14T12:02:37.698557",
+    "design_space": {
+        "num_chiplets": [
+            4,
+            8,
+            12,
+            16
+        ],
+        "num_arrays": [
+            4,
+            8,
+            12,
+            16
+        ],
+        "num_DRAM_dies": [
+            2,
+            3,
+            4,
+            6
+        ],
+        "array_width": [
+            16,
+            32,
+            64,
+            128
+        ],
+        "array_height": [
+            16,
+            32,
+            64,
+            128
+        ],
+        "sram_size_MB": [
+            64
+        ],
+        "dram_type": [
+            "HBM3"
+        ],
+        "d2d_type": [
+            "Standard"
+        ],
+        "pp": [
+            1
+        ],
+        "dp": [
+            1
+        ]
+    },
+    "optimizer_type": "Initial Sampling (Lookup)",
+    "sampling_algo": "random_lookup",
+    "misc_info": {
+        "n_trials": 20,
+        "source_file": "demo_design_space.json"
+    },
+    "iteration_results": [
+        {
+            "iteration": 249,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:43:47.085693",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                1443075.0,
+                27391.800018674257
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 8,
+                "num_arrays": 4,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 128,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 8,
+                "num_arrays": 4,
+                "array_width": 128,
+                "array_height": 128,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 131.072,
+                "D2D_bw_GBps": 1883.5882117714
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 8,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 46178400,
+                "total_gpu_comp": 45890400,
+                "total_gpu_coll_comm": 672000,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 245.0,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.999999999999996,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 288615,
+                "steady_state_II_cycles": 11544600,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 48.97151196762579,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 131.0,
+                    "total_operations": 382796800,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3916.525071891928
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 361758720,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 5.8318246376811596,
+                    "weighted_avg_mapping_efficiency": 6.850090579710145,
+                    "weighted_avg_overall_utilization": 5.832461594202898
+                }
+            },
+            "cost_results": {
+                "total_cost": 27391.800018674257,
+                "cost_breakdown": {
+                    "raw_chips": 17852.882698789217,
+                    "defect_chips": 2102.4642097330548,
+                    "raw_package": 3296.144911183444,
+                    "defect_package": 220.56550921375793,
+                    "wasted_chips": 79.74268975478326,
+                    "dram_cost": 3840
+                },
+                "package_area": 6164.870387938746,
+                "compute_area": 107.87818930041152,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 127.21016635257152,
+                "num_chiplets": 8,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.8946415605115259,
+                "cost_per_mm2": 11.92149653272058,
+                "dram_cost_ratio": 0.14018793936076104,
+                "logic_cost": 19955.34690852227,
+                "package_cost": 3596.4531101519856,
+                "dram_cost_total": 3840
+            }
+        },
+        {
+            "iteration": 648,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:54:26.306708",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                544685.0,
+                24340.432441437984
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "num_DRAM_dies": 3,
+                "array_width": 128,
+                "array_height": 16,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "array_width": 128,
+                "array_height": 16,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 3,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 72,
+                "mem_bw_GBps": 2457,
+                "comp_power_TFLOPS": 16.384,
+                "D2D_bw_GBps": 215.2579076633275
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 17429920,
+                "total_gpu_comp": 16777120,
+                "total_gpu_coll_comm": 1523200,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 108937,
+                "steady_state_II_cycles": 4357480,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 547.588690253628,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 2457.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 16.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 38.57653333333334,
+                    "weighted_avg_mapping_efficiency": 42.33092753623188,
+                    "weighted_avg_overall_utilization": 38.582971014492756
+                }
+            },
+            "cost_results": {
+                "total_cost": 24340.432441437984,
+                "cost_breakdown": {
+                    "raw_chips": 8977.487069676821,
+                    "defect_chips": 267.1085716251855,
+                    "raw_package": 3479.4205770720077,
+                    "defect_package": 77.05654252799687,
+                    "wasted_chips": 19.35968053597446,
+                    "dram_cost": 11520
+                },
+                "package_area": 6360.326454889839,
+                "compute_area": 13.48477366255144,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 32.81675071471144,
+                "num_chiplets": 16,
+                "num_dram_dies": 3,
+                "packaging": "FO",
+                "die_yield": 0.9711065165001023,
+                "cost_per_mm2": 5.576186299428133,
+                "dram_cost_ratio": 0.4732865789347258,
+                "logic_cost": 9244.595641302007,
+                "package_cost": 3575.836800135979,
+                "dram_cost_total": 11520
+            }
+        },
+        {
+            "iteration": 525,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:50:38.503358",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                713830.0,
+                16532.281055589745
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "num_DRAM_dies": 2,
+                "array_width": 64,
+                "array_height": 16,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "array_width": 64,
+                "array_height": 16,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 24.576,
+                "D2D_bw_GBps": 592.7235741993369
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 22842560,
+                "total_gpu_comp": 22302720,
+                "total_gpu_coll_comm": 1311040,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 142766,
+                "steady_state_II_cycles": 5710640,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 251.36384152036283,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 24.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 36.654668114580936,
+                    "weighted_avg_mapping_efficiency": 38.466173857895576,
+                    "weighted_avg_overall_utilization": 36.658730433386864
+                }
+            },
+            "cost_results": {
+                "total_cost": 16532.281055589745,
+                "cost_breakdown": {
+                    "raw_chips": 8114.826421621636,
+                    "defect_chips": 291.48554839881285,
+                    "raw_package": 2276.689867506936,
+                    "defect_package": 66.30425466904308,
+                    "wasted_chips": 22.974963393316084,
+                    "dram_cost": 5760
+                },
+                "package_area": 4198.60632264886,
+                "compute_area": 20.22716049382716,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 39.559137545987156,
+                "num_chiplets": 12,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9653253948415974,
+                "cost_per_mm2": 6.903668280528283,
+                "dram_cost_ratio": 0.3484092715719033,
+                "logic_cost": 8406.311970020448,
+                "package_cost": 2365.969085569295,
+                "dram_cost_total": 5760
+            }
+        },
+        {
+            "iteration": 782,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:58:56.534657",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                521335.0,
+                238805.57719139595
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 128,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "array_width": 128,
+                "array_height": 128,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 524.288,
+                "D2D_bw_GBps": 4160.2964235428
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 16682720,
+                "total_gpu_comp": 16087520,
+                "total_gpu_coll_comm": 1388800,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 104267,
+                "steady_state_II_cycles": 4170680,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.08235136761853809,
+                    "bandwidth_perf_peak_ratio": 11.146843567503877,
+                    "compute_limited_ops_ratio": 0.9176486323814619,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 524.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 3.078821666666667,
+                    "weighted_avg_mapping_efficiency": 3.6779126086956517,
+                    "weighted_avg_overall_utilization": 3.079570652173913
+                }
+            },
+            "cost_results": {
+                "total_cost": 238805.57719139595,
+                "cost_breakdown": {
+                    "raw_chips": 139765.77897999296,
+                    "defect_chips": 62464.20693964192,
+                    "raw_package": 19947.25425617498,
+                    "defect_package": 8537.958098141702,
+                    "wasted_chips": 410.37891744438383,
+                    "dram_cost": 7680
+                },
+                "package_area": 37184.87559069231,
+                "compute_area": 431.5127572016461,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 450.8447342538061,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.6911229229652182,
+                "cost_per_mm2": 24.43394816637768,
+                "dram_cost_ratio": 0.032160052919721786,
+                "logic_cost": 202229.98591963487,
+                "package_cost": 28895.591271761066,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 803,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:59:40.688635",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                501740.0,
+                43130.72814873286
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "num_DRAM_dies": 4,
+                "array_width": 32,
+                "array_height": 64,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "array_width": 32,
+                "array_height": 64,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 4,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 96,
+                "mem_bw_GBps": 3276,
+                "comp_power_TFLOPS": 65.536,
+                "D2D_bw_GBps": 823.6358153266551
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 16055680,
+                "total_gpu_comp": 15460480,
+                "total_gpu_coll_comm": 1388800,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 100348,
+                "steady_state_II_cycles": 4013920,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 179.72141628837022,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 3276.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 65.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 9.896882608695652,
+                    "weighted_avg_mapping_efficiency": 10.582739130434783,
+                    "weighted_avg_overall_utilization": 9.897986956521738
+                }
+            },
+            "cost_results": {
+                "total_cost": 43130.72814873286,
+                "cost_breakdown": {
+                    "raw_chips": 20191.297428995204,
+                    "defect_chips": 1353.4452031151977,
+                    "raw_package": 5900.917939496094,
+                    "defect_package": 280.10710727367956,
+                    "wasted_chips": 44.96046985268439,
+                    "dram_cost": 15360
+                },
+                "package_area": 10747.21830674169,
+                "compute_area": 53.93909465020576,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 73.27107170236576,
+                "num_chiplets": 16,
+                "num_dram_dies": 4,
+                "packaging": "FO",
+                "die_yield": 0.9371797924799522,
+                "cost_per_mm2": 6.854484611916568,
+                "dram_cost_ratio": 0.35612660994343226,
+                "logic_cost": 21544.7426321104,
+                "package_cost": 6225.985516622458,
+                "dram_cost_total": 15360
+            }
+        },
+        {
+            "iteration": 574,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:52:06.619135",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                1302745.0,
+                25441.740742025348
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 16,
+                "num_DRAM_dies": 2,
+                "array_width": 16,
+                "array_height": 128,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 16,
+                "array_width": 16,
+                "array_height": 128,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 65.536,
+                "D2D_bw_GBps": 1216.755815326655
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 41687840,
+                "total_gpu_comp": 41172640,
+                "total_gpu_coll_comm": 1251200,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 260549,
+                "steady_state_II_cycles": 10421960,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 92.81126456136474,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 65.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 5.85745620636748,
+                    "weighted_avg_mapping_efficiency": 6.412557925079626,
+                    "weighted_avg_overall_utilization": 5.8577657715805485
+                }
+            },
+            "cost_results": {
+                "total_cost": 25441.740742025348,
+                "cost_breakdown": {
+                    "raw_chips": 15143.473071746403,
+                    "defect_chips": 1015.0839023363983,
+                    "raw_package": 3305.951467406567,
+                    "defect_package": 173.17204834428566,
+                    "wasted_chips": 44.0602521916947,
+                    "dram_cost": 5760
+                },
+                "package_area": 6140.413730056268,
+                "compute_area": 53.93909465020576,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 73.27107170236576,
+                "num_chiplets": 12,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9371797924799522,
+                "cost_per_mm2": 9.088761183986724,
+                "dram_cost_ratio": 0.226399602857578,
+                "logic_cost": 16158.556974082801,
+                "package_cost": 3523.1837679425475,
+                "dram_cost_total": 5760
+            }
+        },
+        {
+            "iteration": 791,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:59:15.843609",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                420420.0,
+                38549.209624234514
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "num_DRAM_dies": 3,
+                "array_width": 64,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "array_width": 64,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 3,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 72,
+                "mem_bw_GBps": 2457,
+                "comp_power_TFLOPS": 65.536,
+                "D2D_bw_GBps": 1020.1958153266551
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 13453440,
+                "total_gpu_comp": 12858240,
+                "total_gpu_coll_comm": 1388800,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 84084,
+                "steady_state_II_cycles": 3363360,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 134.79106221627765,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 2457.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 65.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 15.865297101449276,
+                    "weighted_avg_mapping_efficiency": 17.16485507246377,
+                    "weighted_avg_overall_utilization": 15.867984057971015
+                }
+            },
+            "cost_results": {
+                "total_cost": 38549.209624234514,
+                "cost_breakdown": {
+                    "raw_chips": 20191.297428995204,
+                    "defect_chips": 1353.4452031151977,
+                    "raw_package": 5159.399414997744,
+                    "defect_package": 280.10710727367956,
+                    "wasted_chips": 44.96046985268439,
+                    "dram_cost": 11520
+                },
+                "package_area": 9467.21830674169,
+                "compute_area": 53.93909465020576,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 73.27107170236576,
+                "num_chiplets": 16,
+                "num_dram_dies": 3,
+                "packaging": "FO",
+                "die_yield": 0.9371797924799522,
+                "cost_per_mm2": 7.6908652574334155,
+                "dram_cost_ratio": 0.29883881180167665,
+                "logic_cost": 21544.7426321104,
+                "package_cost": 5484.466992124108,
+                "dram_cost_total": 11520
+            }
+        },
+        {
+            "iteration": 555,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:51:31.280614",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                519370.0,
+                39956.93104611539
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "num_DRAM_dies": 4,
+                "array_width": 64,
+                "array_height": 64,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "array_width": 64,
+                "array_height": 64,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 4,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 96,
+                "mem_bw_GBps": 3276,
+                "comp_power_TFLOPS": 98.304,
+                "D2D_bw_GBps": 1185.4471483986738
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 16619840,
+                "total_gpu_comp": 16104640,
+                "total_gpu_coll_comm": 1251200,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 103874,
+                "steady_state_II_cycles": 4154960,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 123.11698360181036,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 3276.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 98.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 9.741858643814385,
+                    "weighted_avg_mapping_efficiency": 10.70351440234842,
+                    "weighted_avg_overall_utilization": 9.743115165527056
+                }
+            },
+            "cost_results": {
+                "total_cost": 39956.93104611539,
+                "cost_breakdown": {
+                    "raw_chips": 20904.213863725032,
+                    "defect_chips": 1928.4411953845586,
+                    "raw_package": 5249.443156081469,
+                    "defect_package": 292.6954387029168,
+                    "wasted_chips": 62.137392221409044,
+                    "dram_cost": 11520
+                },
+                "package_area": 9613.859655982193,
+                "compute_area": 80.90864197530864,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 100.24061902746864,
+                "num_chiplets": 12,
+                "num_dram_dies": 4,
+                "packaging": "FO",
+                "die_yield": 0.9155402124548294,
+                "cost_per_mm2": 7.923423160637652,
+                "dram_cost_ratio": 0.28831043071612417,
+                "logic_cost": 22832.65505910959,
+                "package_cost": 5604.275987005795,
+                "dram_cost_total": 11520
+            }
+        },
+        {
+            "iteration": 126,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:41:16.253886",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                7152020.0,
+                4687.543411578312
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 4,
+                "num_arrays": 12,
+                "num_DRAM_dies": 2,
+                "array_width": 16,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 4,
+                "num_arrays": 12,
+                "array_width": 16,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 12.288,
+                "D2D_bw_GBps": 303.97667650553444
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 4,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 228864640,
+                "total_gpu_comp": 228686080,
+                "total_gpu_coll_comm": 411520,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 210.0,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999954,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 1430404,
+                "steady_state_II_cycles": 57216160,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 630.3260120444057,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 12.0,
+                    "total_operations": 765593600,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 4617.772982010299
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 723517440,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 26.91329420289855,
+                    "weighted_avg_mapping_efficiency": 27.8094884057971,
+                    "weighted_avg_overall_utilization": 26.913746376811595
+                }
+            },
+            "cost_results": {
+                "total_cost": 4687.543411578312,
+                "cost_breakdown": {
+                    "raw_chips": 2015.0825157290976,
+                    "defect_chips": 53.75550457774921,
+                    "raw_package": 671.8113770112941,
+                    "defect_package": 10.645988807387516,
+                    "wasted_chips": 16.248025452783914,
+                    "dram_cost": 1920
+                },
+                "package_area": 1205.3547001422126,
+                "compute_area": 10.11358024691358,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 29.445557299073577,
+                "num_chiplets": 4,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.974016571597144,
+                "cost_per_mm2": 6.185871390188091,
+                "dram_cost_ratio": 0.4095962066735355,
+                "logic_cost": 2068.838020306847,
+                "package_cost": 698.7053912714656,
+                "dram_cost_total": 1920
+            }
+        },
+        {
+            "iteration": 556,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:51:33.068120",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                565170.0,
+                65701.11465937477
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "num_DRAM_dies": 4,
+                "array_width": 64,
+                "array_height": 128,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "array_width": 64,
+                "array_height": 128,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 4,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 96,
+                "mem_bw_GBps": 3276,
+                "comp_power_TFLOPS": 196.608,
+                "D2D_bw_GBps": 2002.1467060221378
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 18085440,
+                "total_gpu_comp": 17570240,
+                "total_gpu_coll_comm": 1251200,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 113034,
+                "steady_state_II_cycles": 4521360,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 61.55849180090518,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 3276.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 196.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 4.717042586803584,
+                    "weighted_avg_mapping_efficiency": 5.351750679435,
+                    "weighted_avg_overall_utilization": 4.717600412880783
+                }
+            },
+            "cost_results": {
+                "total_cost": 65701.11465937477,
+                "cost_breakdown": {
+                    "raw_chips": 38849.53200163324,
+                    "defect_chips": 6591.964638981097,
+                    "raw_package": 7779.514439022712,
+                    "defect_package": 837.1142157945578,
+                    "wasted_chips": 122.98936394315761,
+                    "dram_cost": 11520
+                },
+                "package_area": 14274.197433759971,
+                "compute_area": 161.81728395061728,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 181.14926100277728,
+                "num_chiplets": 12,
+                "num_dram_dies": 4,
+                "packaging": "FO",
+                "die_yield": 0.854935133604526,
+                "cost_per_mm2": 10.92507425297967,
+                "dram_cost_ratio": 0.1753394909618361,
+                "logic_cost": 45441.496640614336,
+                "package_cost": 8739.618018760428,
+                "dram_cost_total": 11520
+            }
+        },
+        {
+            "iteration": 781,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:58:54.434034",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                513015.0,
+                104937.8121700082
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 64,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 16,
+                "array_width": 128,
+                "array_height": 64,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 262.144,
+                "D2D_bw_GBps": 2826.6316306533104
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 16416480,
+                "total_gpu_comp": 15821280,
+                "total_gpu_coll_comm": 1388800,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 102603,
+                "steady_state_II_cycles": 4104120,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.08235136761853809,
+                    "bandwidth_perf_peak_ratio": 22.293687135007755,
+                    "compute_limited_ops_ratio": 0.9176486323814619,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 262.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 6.367786231884058,
+                    "weighted_avg_mapping_efficiency": 7.355836231884058,
+                    "weighted_avg_overall_utilization": 6.369433333333334
+                }
+            },
+            "cost_results": {
+                "total_cost": 104937.8121700082,
+                "cost_breakdown": {
+                    "raw_chips": 68425.28194566414,
+                    "defect_chips": 15243.168033929942,
+                    "raw_package": 11065.145064196091,
+                    "defect_package": 2352.044892776942,
+                    "wasted_chips": 172.17223344107202,
+                    "dram_cost": 7680
+                },
+                "package_area": 20614.785714149097,
+                "compute_area": 215.75637860082304,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 235.08835565298304,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.8178146238199991,
+                "cost_per_mm2": 16.600370946862636,
+                "dram_cost_ratio": 0.07318620277272167,
+                "logic_cost": 83668.4499795941,
+                "package_cost": 13589.362190414105,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 638,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:54:07.605615",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                593160.0,
+                19780.80411156583
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 16,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "array_width": 128,
+                "array_height": 16,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 16.384,
+                "D2D_bw_GBps": 411.81790766332756
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 18981120,
+                "total_gpu_comp": 18357120,
+                "total_gpu_coll_comm": 1456000,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 118632,
+                "steady_state_II_cycles": 4745280,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 365.059126835752,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 16.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 38.57653333333334,
+                    "weighted_avg_mapping_efficiency": 42.33092753623188,
+                    "weighted_avg_overall_utilization": 38.582971014492756
+                }
+            },
+            "cost_results": {
+                "total_cost": 19780.80411156583,
+                "cost_breakdown": {
+                    "raw_chips": 8977.487069676821,
+                    "defect_chips": 267.1085716251855,
+                    "raw_package": 2759.7922471998536,
+                    "defect_package": 77.05654252799687,
+                    "wasted_chips": 19.35968053597446,
+                    "dram_cost": 7680
+                },
+                "package_area": 5080.326454889839,
+                "compute_area": 13.48477366255144,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 32.81675071471144,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9711065165001023,
+                "cost_per_mm2": 6.411788666649996,
+                "dram_cost_ratio": 0.38825519714385653,
+                "logic_cost": 9244.595641302007,
+                "package_cost": 2856.208470263825,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 674,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:55:17.071735",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                606990.0,
+                24357.21762400781
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 8,
+                "num_DRAM_dies": 2,
+                "array_width": 64,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 8,
+                "array_width": 64,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 32.768,
+                "D2D_bw_GBps": 745.2341058856999
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 19423680,
+                "total_gpu_comp": 18828480,
+                "total_gpu_coll_comm": 1388800,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 121398,
+                "steady_state_II_cycles": 4855920,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 182.529563417876,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 32.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 19.79375652173913,
+                    "weighted_avg_mapping_efficiency": 21.16544927536232,
+                    "weighted_avg_overall_utilization": 19.79631884057971
+                }
+            },
+            "cost_results": {
+                "total_cost": 24357.21762400781,
+                "cost_breakdown": {
+                    "raw_chips": 12672.81604731572,
+                    "defect_chips": 533.5952275583986,
+                    "raw_package": 3311.8595223386847,
+                    "defect_package": 131.31891741368233,
+                    "wasted_chips": 27.627909381324393,
+                    "dram_cost": 7680
+                },
+                "package_area": 6115.957072173789,
+                "compute_area": 26.96954732510288,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 46.30152437726288,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9595957435784549,
+                "cost_per_mm2": 7.379131618613811,
+                "dram_cost_ratio": 0.31530695002002895,
+                "logic_cost": 13206.411274874119,
+                "package_cost": 3470.8063491336916,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 440,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:48:16.902133",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                1292170.0,
+                18258.131004768456
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 4,
+                "num_DRAM_dies": 2,
+                "array_width": 64,
+                "array_height": 64,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 4,
+                "array_width": 64,
+                "array_height": 64,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 32.768,
+                "D2D_bw_GBps": 745.2341058856999
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 41349440,
+                "total_gpu_comp": 40809600,
+                "total_gpu_coll_comm": 1311040,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 258434,
+                "steady_state_II_cycles": 10337360,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 188.52288114027212,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 32.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 11.78321516407026,
+                    "weighted_avg_mapping_efficiency": 12.802883966165226,
+                    "weighted_avg_overall_utilization": 11.784195598830237
+                }
+            },
+            "cost_results": {
+                "total_cost": 18258.131004768456,
+                "cost_breakdown": {
+                    "raw_chips": 9504.61203548679,
+                    "defect_chips": 400.19642066879896,
+                    "raw_package": 2482.332148551154,
+                    "defect_package": 83.93135706935695,
+                    "wasted_chips": 27.059042992356165,
+                    "dram_cost": 5760
+                },
+                "package_area": 4586.967804130341,
+                "compute_area": 26.96954732510288,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 46.30152437726288,
+                "num_chiplets": 12,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9595957435784549,
+                "cost_per_mm2": 7.375180196350155,
+                "dram_cost_ratio": 0.31547588296390616,
+                "logic_cost": 9904.80845615559,
+                "package_cost": 2593.3225486128676,
+                "dram_cost_total": 5760
+            }
+        },
+        {
+            "iteration": 530,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:50:47.463682",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                591935.0,
+                33077.69171039702
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 12,
+                "num_arrays": 12,
+                "array_width": 128,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 98.304,
+                "D2D_bw_GBps": 1578.567148398674
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 12,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 18941920,
+                "total_gpu_comp": 18426720,
+                "total_gpu_coll_comm": 1251200,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 256.6451822916667,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999962,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 118387,
+                "steady_state_II_cycles": 4735480,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05495885884339538,
+                    "bandwidth_perf_peak_ratio": 61.55849180090518,
+                    "compute_limited_ops_ratio": 0.9450411411566046,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 98.0,
+                    "total_operations": 255197857,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3682.986688943045
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 241172474,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 14.755399903650032,
+                    "weighted_avg_mapping_efficiency": 16.816673729836182,
+                    "weighted_avg_overall_utilization": 14.758277439801109
+                }
+            },
+            "cost_results": {
+                "total_cost": 33077.69171039702,
+                "cost_breakdown": {
+                    "raw_chips": 20904.213863725032,
+                    "defect_chips": 1928.4411953845586,
+                    "raw_package": 4130.203820363101,
+                    "defect_package": 292.6954387029168,
+                    "wasted_chips": 62.137392221409044,
+                    "dram_cost": 5760
+                },
+                "package_area": 7693.8596559821935,
+                "compute_area": 80.90864197530864,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 100.24061902746864,
+                "num_chiplets": 12,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9155402124548294,
+                "cost_per_mm2": 10.592021796984747,
+                "dram_cost_ratio": 0.17413548836569845,
+                "logic_cost": 22832.65505910959,
+                "package_cost": 4485.036651287427,
+                "dram_cost_total": 5760
+            }
+        },
+        {
+            "iteration": 635,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:54:02.094743",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                856615.0,
+                19780.80411156583
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "num_DRAM_dies": 2,
+                "array_width": 64,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "array_width": 64,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 16.384,
+                "D2D_bw_GBps": 411.81790766332756
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 27411680,
+                "total_gpu_comp": 26787680,
+                "total_gpu_coll_comm": 1456000,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 171323,
+                "steady_state_II_cycles": 6852920,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 365.059126835752,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 16.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 23.648140579710144,
+                    "weighted_avg_mapping_efficiency": 25.090579710144926,
+                    "weighted_avg_overall_utilization": 23.650802898550726
+                }
+            },
+            "cost_results": {
+                "total_cost": 19780.80411156583,
+                "cost_breakdown": {
+                    "raw_chips": 8977.487069676821,
+                    "defect_chips": 267.1085716251855,
+                    "raw_package": 2759.7922471998536,
+                    "defect_package": 77.05654252799687,
+                    "wasted_chips": 19.35968053597446,
+                    "dram_cost": 7680
+                },
+                "package_area": 5080.326454889839,
+                "compute_area": 13.48477366255144,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 32.81675071471144,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9711065165001023,
+                "cost_per_mm2": 6.411788666649996,
+                "dram_cost_ratio": 0.38825519714385653,
+                "logic_cost": 9244.595641302007,
+                "package_cost": 2856.208470263825,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 361,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:46:17.873406",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                787540.0,
+                19094.083599140173
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 8,
+                "num_arrays": 12,
+                "num_DRAM_dies": 4,
+                "array_width": 128,
+                "array_height": 16,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 8,
+                "num_arrays": 12,
+                "array_width": 128,
+                "array_height": 16,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 4,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 96,
+                "mem_bw_GBps": 3276,
+                "comp_power_TFLOPS": 49.152,
+                "D2D_bw_GBps": 607.9533530110689
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 8,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 25201280,
+                "total_gpu_comp": 24899840,
+                "total_gpu_coll_comm": 703360,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 245.0,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.999999999999996,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 157508,
+                "steady_state_II_cycles": 6300320,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 261.8476762350603,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 3276.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 49.0,
+                    "total_operations": 382796800,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3916.525071891928
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 361758720,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 33.70498115942029,
+                    "weighted_avg_mapping_efficiency": 36.27436231884058,
+                    "weighted_avg_overall_utilization": 33.70899420289855
+                }
+            },
+            "cost_results": {
+                "total_cost": 19094.083599140173,
+                "cost_breakdown": {
+                    "raw_chips": 8205.536678307146,
+                    "defect_chips": 447.46009640126545,
+                    "raw_package": 2659.3503183639214,
+                    "defect_package": 67.04498026794879,
+                    "wasted_chips": 34.691525799894855,
+                    "dram_cost": 7680
+                },
+                "package_area": 4855.79384472887,
+                "compute_area": 40.45432098765432,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 59.78629803981432,
+                "num_chiplets": 8,
+                "num_dram_dies": 4,
+                "packaging": "FO",
+                "die_yield": 0.9482884244555444,
+                "cost_per_mm2": 6.28448277942431,
+                "dram_cost_ratio": 0.4022188318242117,
+                "logic_cost": 8652.996774708412,
+                "package_cost": 2761.086824431765,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 137,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:41:28.936476",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                2141170.0,
+                7282.254130457843
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 4,
+                "num_arrays": 12,
+                "num_DRAM_dies": 2,
+                "array_width": 128,
+                "array_height": 16,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 4,
+                "num_arrays": 12,
+                "array_width": 128,
+                "array_height": 16,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 49.152,
+                "D2D_bw_GBps": 1001.0733530110689
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 4,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 68517440,
+                "total_gpu_comp": 68367680,
+                "total_gpu_coll_comm": 344320,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 210.0,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999954,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 428234,
+                "steady_state_II_cycles": 17129360,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.054958871129539226,
+                    "bandwidth_perf_peak_ratio": 154.36555397005856,
+                    "compute_limited_ops_ratio": 0.9450411288704608,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 49.0,
+                    "total_operations": 765593600,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 4617.772982010299
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 723517440,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 42.34094637681159,
+                    "weighted_avg_mapping_efficiency": 45.11435507246377,
+                    "weighted_avg_overall_utilization": 42.34524782608696
+                }
+            },
+            "cost_results": {
+                "total_cost": 7282.254130457843,
+                "cost_breakdown": {
+                    "raw_chips": 4102.768339153573,
+                    "defect_chips": 223.73004820063272,
+                    "raw_package": 976.2491179352944,
+                    "defect_package": 25.549641393427073,
+                    "wasted_chips": 33.9569837749159,
+                    "dram_cost": 1920
+                },
+                "package_area": 1787.8969223644349,
+                "compute_area": 40.45432098765432,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 59.78629803981432,
+                "num_chiplets": 4,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9482884244555444,
+                "cost_per_mm2": 8.283334988811111,
+                "dram_cost_ratio": 0.2636546274826704,
+                "logic_cost": 4326.498387354206,
+                "package_cost": 1035.7557431036375,
+                "dram_cost_total": 1920
+            }
+        },
+        {
+            "iteration": 628,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:53:49.862891",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                2757865.0,
+                17549.033778160523
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "num_DRAM_dies": 2,
+                "array_width": 16,
+                "array_height": 64,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 16,
+                "num_arrays": 4,
+                "array_width": 16,
+                "array_height": 64,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 2,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 48,
+                "mem_bw_GBps": 1638,
+                "comp_power_TFLOPS": 8.192,
+                "D2D_bw_GBps": 176.05705294284996
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 16,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 88251680,
+                "total_gpu_comp": 87570080,
+                "total_gpu_coll_comm": 1590400,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 262.5,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.9999999999999963,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 551573,
+                "steady_state_II_cycles": 22062920,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05482511870527653,
+                    "bandwidth_perf_peak_ratio": 730.118253671504,
+                    "compute_limited_ops_ratio": 0.9451748812947235,
+                    "memory_bandwidth_gbps": 1638.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 8.0,
+                    "total_operations": 191398400,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3565.9011168327424
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 180879360,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 12.593211594202897,
+                    "weighted_avg_mapping_efficiency": 13.22463768115942,
+                    "weighted_avg_overall_utilization": 12.593605797101448
+                }
+            },
+            "cost_results": {
+                "total_cost": 17549.033778160523,
+                "cost_breakdown": {
+                    "raw_chips": 7145.750505468918,
+                    "defect_chips": 168.6725942905514,
+                    "raw_package": 2484.3833297877945,
+                    "defect_package": 54.904385622880696,
+                    "wasted_chips": 15.322962990377466,
+                    "dram_cost": 7680
+                },
+                "package_area": 4562.5111462478635,
+                "compute_area": 6.74238683127572,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 26.07436388343572,
+                "num_chiplets": 16,
+                "num_dram_dies": 2,
+                "packaging": "FO",
+                "die_yield": 0.9769397268943742,
+                "cost_per_mm2": 5.894496094164376,
+                "dram_cost_ratio": 0.43763093154209043,
+                "logic_cost": 7314.42309975947,
+                "package_cost": 2554.610678401053,
+                "dram_cost_total": 7680
+            }
+        },
+        {
+            "iteration": 406,
+            "source": "initial_sampling_lookup",
+            "timestamp": "2026-03-13T23:47:25.180061",
+            "process_id": 5603,
+            "evaluation_source": null,
+            "objectives": [
+                2057220.0,
+                14459.292804388702
+            ],
+            "scaled_objectives": null,
+            "dse_config": {
+                "num_chiplets": 8,
+                "num_arrays": 16,
+                "num_DRAM_dies": 4,
+                "array_width": 16,
+                "array_height": 32,
+                "sram_size_MB": 64,
+                "dram_type": "HBM3",
+                "d2d_type": "Standard",
+                "pp": 1,
+                "dp": 1
+            },
+            "architecture_config": {
+                "device": "multi_chip_module",
+                "num_chiplets": 8,
+                "num_arrays": 16,
+                "array_width": 16,
+                "array_height": 32,
+                "DRAM_cap_GB": {
+                    "GDDR6": 8,
+                    "HBM2": 8,
+                    "HBM2E": 16,
+                    "HBM3": 24,
+                    "HBM3E": 36
+                },
+                "DRAM_bw_GBps": {
+                    "GDDR6": 208,
+                    "HBM2": 256,
+                    "HBM2E": 461,
+                    "HBM3": 819,
+                    "HBM3E": 1024
+                },
+                "DRAM_cost_per_GB": {
+                    "GDDR6": 2,
+                    "HBM2": 6,
+                    "HBM2E": 8,
+                    "HBM3": 10,
+                    "HBM3E": 12
+                },
+                "comp_density": 1.215,
+                "edge_loss": 0.8,
+                "D2D_bw_density": {
+                    "Standard": 274,
+                    "Advanced": 492,
+                    "VLSI22": 274,
+                    "VLSI24": 492
+                },
+                "comm_latency": 10.0,
+                "num_DRAM_dies": 4,
+                "SRAM_size_KB": 65536,
+                "DRAM_type": "HBM3",
+                "D2D_type": "Standard",
+                "mem_cap_GB": 96,
+                "mem_bw_GBps": 3276,
+                "comp_power_TFLOPS": 16.384,
+                "D2D_bw_GBps": 18.697907663327555
+            },
+            "model_config": {
+                "model_name": "GPT-3 13B",
+                "model_type": "llm_forward",
+                "templates": "decoding",
+                "d_model": 5120,
+                "d_ff": 20480,
+                "num_heads": 40,
+                "num_experts": 1,
+                "vocab_size": 51200,
+                "num_layers": 40,
+                "seq_len": 2048,
+                "batch_size": 32,
+                "batch_accum": 1
+            },
+            "parallelism_config": {
+                "tp": 8,
+                "dp": 1,
+                "pp": 1
+            },
+            "simulation_results": {
+                "total_cycles": 65831040,
+                "total_gpu_comp": 64696320,
+                "total_gpu_coll_comm": 2647680,
+                "total_gpu_p2p_comm": 0,
+                "total_gpu_idle_time": 0,
+                "comm_results": {
+                    "tp_comm_volume_KB": 245.0,
+                    "dp_comm_volume_KB": 0.0,
+                    "pp_comm_volume_KB": 0.0,
+                    "tp_comm_ratio": 0.999999999999996,
+                    "dp_comm_ratio": 0.0,
+                    "pp_comm_ratio": 0.0
+                },
+                "single_layer_cycles": 411444,
+                "steady_state_II_cycles": 16457760,
+                "num_micro_batches": 4,
+                "roofline_enabled": true,
+                "roofline_summary": {
+                    "bandwidth_limited_ops_ratio": 0.05482511870527653,
+                    "bandwidth_perf_peak_ratio": 801.9085084698722,
+                    "compute_limited_ops_ratio": 0.9451748812947235,
+                    "memory_bandwidth_gbps": 3276.0,
+                    "overall_bottleneck": "compute",
+                    "peak_perf_tflops": 16.0,
+                    "total_operations": 382796800,
+                    "total_roofline_calls": 16,
+                    "weighted_avg_operational_intensity": 3916.525071891928
+                },
+                "scalesim_enabled": true,
+                "scalesim_summary": {
+                    "total_matmul_operations": 361758720,
+                    "total_scalesim_operations": 9,
+                    "weighted_avg_compute_utilization": 24.88586956521739,
+                    "weighted_avg_mapping_efficiency": 25.664239130434783,
+                    "weighted_avg_overall_utilization": 24.886808695652174
+                }
+            },
+            "cost_results": {
+                "total_cost": 14459.292804388702,
+                "cost_breakdown": {
+                    "raw_chips": 4488.743534838411,
+                    "defect_chips": 133.55428581259275,
+                    "raw_package": 2109.5456779826072,
+                    "defect_package": 28.89600672503215,
+                    "wasted_chips": 18.553299030059467,
+                    "dram_cost": 7680
+                },
+                "package_area": 3820.1632274449194,
+                "compute_area": 13.48477366255144,
+                "sram_area": 19.33197705216,
+                "chiplet_area": 32.81675071471144,
+                "num_chiplets": 8,
+                "num_dram_dies": 4,
+                "packaging": "FO",
+                "die_yield": 0.9711065165001023,
+                "cost_per_mm2": 5.122805526912371,
+                "dram_cost_ratio": 0.5311463087371021,
+                "logic_cost": 4622.297820651003,
+                "package_cost": 2156.994983737699,
+                "dram_cost_total": 7680
+            }
+        }
+    ]
+}

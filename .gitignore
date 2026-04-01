@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore iteration generated data
+**/log/
+iteration_data/agent_logs
+iteration_data/analysis
+iteration_data/astrasim_results
+iteration_data/config
+iteration_data/dse_logs
+iteration_data/dse_results
+iteration_data/optuna_logs
+iteration_data/iteration_counter.txt
+build/
+figures/

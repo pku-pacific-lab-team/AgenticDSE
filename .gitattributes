@@ -1,0 +1,1 @@
+input_data/*.json -filter -diff -merge text

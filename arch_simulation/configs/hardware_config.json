@@ -1,0 +1,35 @@
+{
+    "device": "multi_chip_module",
+    "num_chiplets": 16,
+    "num_arrays": 8,
+    "array_width": 128,
+    "array_height": 128,
+    "DRAM_cap_GB": {
+        "GDDR6": 8,
+        "HBM2": 8,
+        "HBM2E": 16,
+        "HBM3": 24,
+        "HBM3E": 36
+    },
+    "DRAM_bw_GBps": {
+        "GDDR6": 208,
+        "HBM2": 256,
+        "HBM2E": 461,
+        "HBM3": 819,
+        "HBM3E": 1024
+    },
+    "DRAM_cost_per_GB": {
+        "GDDR6": 2,
+        "HBM2": 6,
+        "HBM2E": 8,
+        "HBM3": 10,
+        "HBM3E": 12
+    },
+    "comp_density": 1.215,
+    "edge_loss": 0.8,
+    "D2D_bw_density": {
+        "Standard": 274,
+        "Advanced": 492
+    },
+    "comm_latency": 10.0
+}
